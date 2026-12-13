@@ -13,14 +13,14 @@ LOAD: total baris fakta sekarang 9
 PIPELINE selesai sukses
 [exit code: 0]
 --- log.log ---
-2026-12-13 21:51:45,074 INFO EXTRACT percobaan 1/3
-2026-12-13 21:51:45,074 INFO EXTRACT mulai: membaca data_dummy.csv
-2026-12-13 21:51:45,079 INFO EXTRACT selesai: 10 baris staging
-2026-12-13 21:51:45,080 INFO TRANSFORM percobaan 1/3
-2026-12-13 21:51:45,080 INFO TRANSFORM: validasi 10 baris staging
-2026-12-13 21:51:45,080 INFO TRANSFORM selesai: validasi lulus
-2026-12-13 21:51:45,081 INFO LOAD percobaan 1/3
-2026-12-13 21:51:45,085 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
+2026-12-13 21:54:03,827 INFO EXTRACT percobaan 1/3
+2026-12-13 21:54:03,827 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:54:03,831 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:54:03,831 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:54:03,831 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:54:03,831 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:54:03,831 INFO LOAD percobaan 1/3
+2026-12-13 21:54:03,835 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
 
 $ C:\Users\hp\AppData\Local\hermes\installs\ddcd165e10394a55\environments\c1ed4418020b42bfae74c40fca47ddd1\venv\Scripts\python.exe pipeline.py --mode upsert
 Mode load: upsert
@@ -35,12 +35,12 @@ LOAD: total baris fakta sekarang 9
 PIPELINE selesai sukses
 [exit code: 0]
 --- log.log ---
-2026-12-13 21:51:45,236 INFO EXTRACT percobaan 1/3
-2026-12-13 21:51:45,236 INFO EXTRACT mulai: membaca data_dummy.csv
-2026-12-13 21:51:45,321 INFO EXTRACT selesai: 10 baris staging
-2026-12-13 21:51:45,321 INFO TRANSFORM percobaan 1/3
-2026-12-13 21:51:45,322 INFO TRANSFORM: validasi 10 baris staging
-2026-12-13 21:51:45,322 INFO TRANSFORM selesai: validasi lulus
-2026-12-13 21:51:45,322 INFO LOAD percobaan 1/3
-2026-12-13 21:51:45,322 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
+2026-12-13 21:54:03,977 INFO EXTRACT percobaan 1/3
+2026-12-13 21:54:03,980 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:54:03,983 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:54:03,984 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:54:03,984 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:54:03,984 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:54:03,984 INFO LOAD percobaan 1/3
+2026-12-13 21:54:03,984 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
 

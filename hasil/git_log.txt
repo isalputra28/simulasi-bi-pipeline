@@ -1,0 +1,5 @@
+$ git log --oneline --graph
+* 2555796 ubah load jadi upsert agar rerun aman
+* 694d3b6 tambah cek kualitas data
+* ac85b3d tambah pipeline tiga tahap dengan retry
+* 92c303e tambah data dummy dan query transaksi

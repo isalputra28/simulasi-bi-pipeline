@@ -53,6 +53,13 @@ class PipelineDemoTests(unittest.TestCase):
         with sqlite3.connect(ROOT / "demo.db") as db:
             count_upsert = db.execute("SELECT COUNT(*) FROM fakta").fetchone()[0]
         self.assertEqual(count_upsert, 9)
+        # Replaying the same source preserves the complete target contents.
+        with sqlite3.connect(ROOT / "demo.db") as db:
+            before_replay = db.execute("SELECT * FROM fakta ORDER BY trx_id").fetchall()
+        self.assertEqual(self.run_pipeline("--mode", "upsert").returncode, 0)
+        with sqlite3.connect(ROOT / "demo.db") as db:
+            after_replay = db.execute("SELECT * FROM fakta ORDER BY trx_id").fetchall()
+        self.assertEqual(after_replay, before_replay)
 
 
 if __name__ == "__main__":

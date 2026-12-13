@@ -80,7 +80,8 @@ def stage_load(conn, logger, mode):
             FROM staging AS s
         ) WHERE rn=1
         ON CONFLICT(trx_id) DO UPDATE SET tanggal=excluded.tanggal, driver_id=excluded.driver_id,
-        pelanggan_id=excluded.pelanggan_id, tarif=excluded.tarif, status=excluded.status""")
+        pelanggan_id=excluded.pelanggan_id, tarif=excluded.tarif,
+        status=excluded.status WHERE excluded.tanggal >= fakta.tanggal""")
         loaded = conn.execute("SELECT changes()").fetchone()[0]
         print(f"LOAD: UPSERT ke {table}, {loaded} baris insert/update; duplikat staging per trx_id disaring")
     conn.commit()

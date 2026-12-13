@@ -13,12 +13,12 @@ LOAD: total baris fakta sekarang 9
 PIPELINE selesai sukses
 [exit code: 0]
 --- log.log ---
-2026-12-13 21:51:44,127 INFO EXTRACT percobaan 1/3
-2026-12-13 21:51:44,127 INFO EXTRACT mulai: membaca data_dummy.csv
-2026-12-13 21:51:44,131 INFO EXTRACT selesai: 10 baris staging
-2026-12-13 21:51:44,131 INFO TRANSFORM percobaan 1/3
-2026-12-13 21:51:44,131 INFO TRANSFORM: validasi 10 baris staging
-2026-12-13 21:51:44,132 INFO TRANSFORM selesai: validasi lulus
-2026-12-13 21:51:44,132 INFO LOAD percobaan 1/3
-2026-12-13 21:51:44,135 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
+2026-12-13 21:54:03,022 INFO EXTRACT percobaan 1/3
+2026-12-13 21:54:03,022 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:54:03,026 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:54:03,026 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:54:03,026 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:54:03,027 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:54:03,027 INFO LOAD percobaan 1/3
+2026-12-13 21:54:03,031 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
 

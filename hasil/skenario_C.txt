@@ -13,14 +13,14 @@ LOAD: total baris fakta_tanpa_kunci sekarang 10
 PIPELINE selesai sukses
 [exit code: 0]
 --- log.log ---
-2026-12-13 21:51:44,597 INFO EXTRACT percobaan 1/3
-2026-12-13 21:51:44,598 INFO EXTRACT mulai: membaca data_dummy.csv
-2026-12-13 21:51:44,603 INFO EXTRACT selesai: 10 baris staging
-2026-12-13 21:51:44,603 INFO TRANSFORM percobaan 1/3
-2026-12-13 21:51:44,604 INFO TRANSFORM: validasi 10 baris staging
-2026-12-13 21:51:44,604 INFO TRANSFORM selesai: validasi lulus
-2026-12-13 21:51:44,604 INFO LOAD percobaan 1/3
-2026-12-13 21:51:44,608 INFO LOAD selesai mode=insert tabel=fakta_tanpa_kunci baris=10 total=10
+2026-12-13 21:54:03,415 INFO EXTRACT percobaan 1/3
+2026-12-13 21:54:03,415 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:54:03,420 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:54:03,420 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:54:03,420 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:54:03,420 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:54:03,420 INFO LOAD percobaan 1/3
+2026-12-13 21:54:03,424 INFO LOAD selesai mode=insert tabel=fakta_tanpa_kunci baris=10 total=10
 
 $ C:\Users\hp\AppData\Local\hermes\installs\ddcd165e10394a55\environments\c1ed4418020b42bfae74c40fca47ddd1\venv\Scripts\python.exe pipeline.py --mode insert
 Mode load: insert
@@ -35,12 +35,12 @@ LOAD: total baris fakta_tanpa_kunci sekarang 20
 PIPELINE selesai sukses
 [exit code: 0]
 --- log.log ---
-2026-12-13 21:51:44,759 INFO EXTRACT percobaan 1/3
-2026-12-13 21:51:44,759 INFO EXTRACT mulai: membaca data_dummy.csv
-2026-12-13 21:51:44,839 INFO EXTRACT selesai: 10 baris staging
-2026-12-13 21:51:44,839 INFO TRANSFORM percobaan 1/3
-2026-12-13 21:51:44,840 INFO TRANSFORM: validasi 10 baris staging
-2026-12-13 21:51:44,840 INFO TRANSFORM selesai: validasi lulus
-2026-12-13 21:51:44,840 INFO LOAD percobaan 1/3
-2026-12-13 21:51:44,845 INFO LOAD selesai mode=insert tabel=fakta_tanpa_kunci baris=10 total=20
+2026-12-13 21:54:03,615 INFO EXTRACT percobaan 1/3
+2026-12-13 21:54:03,615 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:54:03,627 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:54:03,627 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:54:03,627 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:54:03,627 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:54:03,627 INFO LOAD percobaan 1/3
+2026-12-13 21:54:03,632 INFO LOAD selesai mode=insert tabel=fakta_tanpa_kunci baris=10 total=20
 

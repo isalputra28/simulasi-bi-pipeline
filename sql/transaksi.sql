@@ -48,4 +48,5 @@ ON CONFLICT(trx_id) DO UPDATE SET
     driver_id = excluded.driver_id,
     pelanggan_id = excluded.pelanggan_id,
     tarif = excluded.tarif,
-    status = excluded.status;
+    status = excluded.status
+WHERE excluded.tanggal >= fakta.tanggal;
