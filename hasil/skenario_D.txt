@@ -1,0 +1,46 @@
+=== Skenario D - UPSERT dua kali ===
+$ C:\Users\hp\AppData\Local\hermes\installs\ddcd165e10394a55\environments\c1ed4418020b42bfae74c40fca47ddd1\venv\Scripts\python.exe pipeline.py --mode upsert --reset
+Mode load: upsert (reset target)
+RESET: tabel fakta dikosongkan; staging tidak dihapus
+EXTRACT percobaan 1/3
+EXTRACT: membaca 10 baris dari data_dummy.csv ke staging
+TRANSFORM percobaan 1/3
+TRANSFORM: validasi dan siapkan data staging
+TRANSFORM: validasi lulus
+LOAD percobaan 1/3
+LOAD: UPSERT ke fakta, 9 baris insert/update; duplikat staging per trx_id disaring
+LOAD: total baris fakta sekarang 9
+PIPELINE selesai sukses
+[exit code: 0]
+--- log.log ---
+2026-12-13 21:51:45,074 INFO EXTRACT percobaan 1/3
+2026-12-13 21:51:45,074 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:51:45,079 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:51:45,080 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:51:45,080 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:51:45,080 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:51:45,081 INFO LOAD percobaan 1/3
+2026-12-13 21:51:45,085 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
+
+$ C:\Users\hp\AppData\Local\hermes\installs\ddcd165e10394a55\environments\c1ed4418020b42bfae74c40fca47ddd1\venv\Scripts\python.exe pipeline.py --mode upsert
+Mode load: upsert
+EXTRACT percobaan 1/3
+EXTRACT: membaca 10 baris dari data_dummy.csv ke staging
+TRANSFORM percobaan 1/3
+TRANSFORM: validasi dan siapkan data staging
+TRANSFORM: validasi lulus
+LOAD percobaan 1/3
+LOAD: UPSERT ke fakta, 9 baris insert/update; duplikat staging per trx_id disaring
+LOAD: total baris fakta sekarang 9
+PIPELINE selesai sukses
+[exit code: 0]
+--- log.log ---
+2026-12-13 21:51:45,236 INFO EXTRACT percobaan 1/3
+2026-12-13 21:51:45,236 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:51:45,321 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:51:45,321 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:51:45,322 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:51:45,322 INFO TRANSFORM selesai: validasi lulus
+2026-12-13 21:51:45,322 INFO LOAD percobaan 1/3
+2026-12-13 21:51:45,322 INFO LOAD selesai mode=upsert tabel=fakta baris=9 total=9
+

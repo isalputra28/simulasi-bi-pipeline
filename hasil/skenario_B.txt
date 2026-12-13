@@ -1,0 +1,66 @@
+=== Skenario B - Transform gagal permanen ===
+$ C:\Users\hp\AppData\Local\hermes\installs\ddcd165e10394a55\environments\c1ed4418020b42bfae74c40fca47ddd1\venv\Scripts\python.exe pipeline.py --gagal-transform --mode upsert --reset
+Mode load: upsert (reset target)
+RESET: tabel fakta dikosongkan; staging tidak dihapus
+EXTRACT percobaan 1/3
+EXTRACT: membaca 10 baris dari data_dummy.csv ke staging
+TRANSFORM percobaan 1/3
+TRANSFORM: validasi dan siapkan data staging
+TRANSFORM gagal pada percobaan 1: kegagalan transform diminta oleh --gagal-transform
+TRANSFORM: retry ke-1
+TRANSFORM percobaan 2/3
+TRANSFORM: validasi dan siapkan data staging
+TRANSFORM gagal pada percobaan 2: kegagalan transform diminta oleh --gagal-transform
+TRANSFORM: retry ke-2
+TRANSFORM percobaan 3/3
+TRANSFORM: validasi dan siapkan data staging
+TRANSFORM gagal pada percobaan 3: kegagalan transform diminta oleh --gagal-transform
+ALERT: TRANSFORM gagal setelah 3 percobaan; pipeline dihentikan
+[exit code: 1]
+--- log.log ---
+2026-12-13 21:51:44,368 INFO EXTRACT percobaan 1/3
+2026-12-13 21:51:44,368 INFO EXTRACT mulai: membaca data_dummy.csv
+2026-12-13 21:51:44,372 INFO EXTRACT selesai: 10 baris staging
+2026-12-13 21:51:44,372 INFO TRANSFORM percobaan 1/3
+2026-12-13 21:51:44,372 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:51:44,372 ERROR TRANSFORM gagal pada percobaan 1/3: kegagalan transform diminta oleh --gagal-transform
+Traceback (most recent call last):
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 97, in run_stage
+    fn()
+    ~~^^
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 126, in <lambda>
+    ("TRANSFORM", lambda: stage_transform(conn, logger, args.gagal_transform)),
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 61, in stage_transform
+    raise RuntimeError("kegagalan transform diminta oleh --gagal-transform")
+RuntimeError: kegagalan transform diminta oleh --gagal-transform
+2026-12-13 21:51:44,373 INFO TRANSFORM retry dijadwalkan
+2026-12-13 21:51:44,373 INFO TRANSFORM percobaan 2/3
+2026-12-13 21:51:44,373 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:51:44,373 ERROR TRANSFORM gagal pada percobaan 2/3: kegagalan transform diminta oleh --gagal-transform
+Traceback (most recent call last):
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 97, in run_stage
+    fn()
+    ~~^^
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 126, in <lambda>
+    ("TRANSFORM", lambda: stage_transform(conn, logger, args.gagal_transform)),
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 61, in stage_transform
+    raise RuntimeError("kegagalan transform diminta oleh --gagal-transform")
+RuntimeError: kegagalan transform diminta oleh --gagal-transform
+2026-12-13 21:51:44,374 INFO TRANSFORM retry dijadwalkan
+2026-12-13 21:51:44,374 INFO TRANSFORM percobaan 3/3
+2026-12-13 21:51:44,374 INFO TRANSFORM: validasi 10 baris staging
+2026-12-13 21:51:44,374 ERROR TRANSFORM gagal pada percobaan 3/3: kegagalan transform diminta oleh --gagal-transform
+Traceback (most recent call last):
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 97, in run_stage
+    fn()
+    ~~^^
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 126, in <lambda>
+    ("TRANSFORM", lambda: stage_transform(conn, logger, args.gagal_transform)),
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Simulasi_BI\simulasi-bi-pipeline\pipeline.py", line 61, in stage_transform
+    raise RuntimeError("kegagalan transform diminta oleh --gagal-transform")
+RuntimeError: kegagalan transform diminta oleh --gagal-transform
+2026-12-13 21:51:44,374 ERROR ALERT: TRANSFORM gagal setelah 3 percobaan; pipeline dihentikan
+
