@@ -1,0 +1,55 @@
+name: Simulasi BI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  simulasi:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil kode repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Jalankan tes otomatis
+        run: python -m unittest discover -s tests -v
+
+      - name: Skenario A - Pipeline normal
+        run: python pipeline.py --mode upsert --reset
+
+      - name: Skenario B - Transform gagal dan load dilewati
+        run: |
+          set +e
+          python pipeline.py --gagal-transform --mode upsert --reset
+          status=$?
+          set -e
+          test "$status" -eq 1
+          grep -q "ALERT: TRANSFORM gagal" log.log
+          if grep -q "LOAD" log.log; then
+            echo "ERROR: LOAD seharusnya tidak dijalankan"
+            exit 1
+          fi
+          cat log.log
+
+      - name: Skenario C - INSERT biasa dua kali
+        run: |
+          python pipeline.py --mode insert --reset
+          python pipeline.py --mode insert
+
+      - name: Skenario D - UPSERT dua kali
+        run: |
+          python pipeline.py --mode upsert --reset
+          python pipeline.py --mode upsert
+
+      - name: Cek kualitas data
+        run: |
+          python -c "import sqlite3; c=sqlite3.connect('demo.db'); print(c.execute(open('tests/cek_kualitas.sql').read()).fetchall()); c.close()"
